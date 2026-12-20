@@ -133,13 +133,13 @@ document.querySelector("form").addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const preferences = {};
-
     const selects = document.querySelectorAll("select");
 
-    selects.forEach(function(select, index) {
+    const preferences = [];
 
-        preferences["food_" + (index + 1)] = select.value;
+    selects.forEach(function(select) {
+
+        preferences.push(select.value);
 
     });
 
@@ -149,6 +149,8 @@ document.querySelector("form").addEventListener("submit", function(event) {
     );
 
     alert("Preferences saved successfully!");
+
+    window.location.href = "my-preferences.html";
 
 });
 
