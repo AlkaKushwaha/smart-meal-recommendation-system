@@ -138,9 +138,7 @@ document.querySelector("form").addEventListener("submit", function(event) {
     const preferences = [];
 
     selects.forEach(function(select) {
-
         preferences.push(select.value);
-
     });
 
     localStorage.setItem(
@@ -150,7 +148,9 @@ document.querySelector("form").addEventListener("submit", function(event) {
 
     alert("Preferences saved successfully!");
 
-    window.location.href = "my-preferences.html";
+    document.getElementById("savedMessage").innerHTML =
+        "<h3>✓ Your preferences have been saved!</h3>" +
+        "<p>You can now continue to the next step.</p>";
 
 });
 
