@@ -127,7 +127,32 @@
         </div>
 
     </div>
+<script>
 
+document.querySelector("form").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const preferences = {};
+
+    const selects = document.querySelectorAll("select");
+
+    selects.forEach(function(select, index) {
+
+        preferences["food_" + (index + 1)] = select.value;
+
+    });
+
+    localStorage.setItem(
+        "studentPreferences",
+        JSON.stringify(preferences)
+    );
+
+    alert("Preferences saved successfully!");
+
+});
+
+</script>
 </body>
 
 </html>
