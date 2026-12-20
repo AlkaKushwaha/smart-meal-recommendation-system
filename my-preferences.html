@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Preferences</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>My Saved Preferences</h1>
+
+            <p>
+                These are the ratings you saved.
+            </p>
+
+            <div id="preferencesList"></div>
+
+            <br>
+
+            <button onclick="window.location.href='student-dashboard.html'">
+                Back to Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+
+<script>
+
+const savedData = localStorage.getItem("studentPreferences");
+
+const preferencesList = document.getElementById("preferencesList");
+
+
+if (savedData) {
+
+    const preferences = JSON.parse(savedData);
+
+    let output = "";
+
+    for (let food in preferences) {
+
+        output += `
+            <p>
+                <strong>${food}</strong>
+                : ${preferences[food]} / 5
+            </p>
+        `;
+
+    }
+
+    preferencesList.innerHTML = output;
+
+} else {
+
+    preferencesList.innerHTML =
+        "<p>No preferences saved yet.</p>";
+
+}
+
+</script>
+
+</body>
+
+</html>
