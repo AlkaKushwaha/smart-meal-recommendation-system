@@ -19,29 +19,37 @@
 
             <p>Enter your details to continue.</p>
 
-            <form>
+           <form onsubmit="goToDashboard(event)">
 
-                <input 
-                    type="text" 
-                    placeholder="Student ID"
-                    required
-                >
+    <input 
+        type="text" 
+        placeholder="Student ID"
+        required
+    >
 
-                <br><br>
+    <br><br>
 
-                <input 
-                    type="password" 
-                    placeholder="Password"
-                    required
-                >
+    <input 
+        type="password" 
+        placeholder="Password"
+        required
+    >
 
-                <br><br>
+    <br><br>
 
-                <button type="submit">
-                    Login
-                </button>
+    <button type="submit">
+        Login
+    </button>
 
-            </form>
+</form>
+
+<script>
+function goToDashboard(event) {
+    event.preventDefault();
+
+    window.location.href = "student-dashboard.html";
+}
+</script>    
 
         </div>
 
